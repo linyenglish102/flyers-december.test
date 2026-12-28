@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DECEMBER TEST – FLYERS</title>
+  <style>
+    :root {
+      --bg-page: #f8f9fa;
+      --bg-card: #ffffff;
+      --text-primary: #1f2937;
+      --text-heading: #1e3a8a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #dbeafe;
+      --border-neutral: #e5e7eb;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    input[type="text"],
+    textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .timer-badge {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      background: var(--text-heading);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-badge.warning {
+      background: #dc2626;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border-top: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .header-card h1 {
+      margin: 0 0 6px;
+      color: var(--text-heading);
+      font-size: 1.9rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #4b5563;
+      margin: 0 0 20px;
+      font-size: 0.98rem;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: #eff6ff;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .field-group input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-group input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .score-board {
+      display: none;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .score-board h2 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .score-item {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .score-item .label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .score-item .value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .part-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .part-title {
+      color: var(--text-heading);
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .part-desc {
+      margin: 0 0 16px;
+      color: #374151;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .reading-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      color: #1e293b;
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .question-block {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-neutral);
+      margin-bottom: 14px;
+      background: #ffffff;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .question-block.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .question-block.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .q-text {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .q-number {
+      color: var(--text-heading);
+      font-weight: 700;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.15s;
+      font-size: 0.96rem;
+    }
+
+    .option-label:hover {
+      background: #eff6ff;
+      border-color: var(--accent);
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--accent);
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    .text-answer {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      outline: none;
+      margin-top: 4px;
+    }
+
+    .text-answer:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .reorder-words {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .status-correct {
+      background: #d1fae5;
+      color: var(--success-text);
+    }
+
+    .status-wrong {
+      background: #fee2e2;
+      color: var(--error-text);
+    }
+
+    .submit-area {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 640px) {
+      .timer-badge {
+        position: sticky;
+        top: 0;
+        right: 0;
+        width: 100%;
+        border-radius: 0;
+        justify-content: center;
+      }
+
+      .student-info,
+      .score-grid,
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="timer-badge" id="timerBadge">
+    <span>Thời gian còn lại:</span>
+    <span id="timerDisplay">45:00</span>
+  </div>
+
+  <div class="container">
+    <div class="header-card" id="topHeader">
+      <h1>DECEMBER TEST – FLYERS</h1>
+      <p class="subtitle">Thời gian làm bài: 45 phút &bull; Tổng số: 50 câu hỏi &bull; Tự động lưu tiến độ</p>
+
+      <div class="student-info">
+        <div class="field-group">
+          <label for="studentName">Full Name (*) <span style="color:#dc2626;">(Bắt buộc)</span></label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên của bạn..." autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="studentClass">Class</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: Flyers 1..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="error-banner" id="errorBanner"></div>
+
+      <div class="score-board" id="scoreBoard">
+        <h2>KẾT QUẢ BÀI KIỂM TRA</h2>
+        <div class="score-grid">
+          <div class="score-item">
+            <div class="label">Học sinh</div>
+            <div class="value" id="resName">-</div>
+          </div>
+          <div class="score-item">
+            <div class="label">Số câu đúng</div>
+            <div class="value" id="resCorrect">0/50</div>
+          </div>
+          <div class="score-item">
+            <div class="label">Điểm quy đổi (Hệ 10)</div>
+            <div class="value" id="resScore">0.0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="quizForm" novalidate></form>
+
+    <div class="submit-area">
+      <button type="button" class="btn-submit" id="submitBtn">NỘP BÀI VÀ XEM KẾT QUẢ</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'flyers_december_test_v1';
+      const TOTAL_SECONDS = 45 * 60;
+
+      const PARTS = [
+        {
+          id: 'part1',
+          title: 'Part 1: Vocabulary – Read and choose the correct word',
+          questions: [
+            {
+              id: 1,
+              type: 'mcq',
+              text: 'A person whose job is to check tickets and help passengers on a train.',
+              options: ['A. golfer', 'B. conductor', 'C. engineer', 'D. pilot'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. conductor\nDấu hiệu nhận biết: "check tickets", "on a train".\nKiến thức: Từ vựng về nghề nghiệp (Day 57).\nBẫy cần tránh: Engineer (kỹ sư), pilot (phi công).\nDịch nghĩa: Người soát vé và hỗ trợ hành khách trên tàu.'
+            },
+            {
+              id: 2,
+              type: 'mcq',
+              text: 'A small, hard, grey or brown piece of rock that you can find on the ground or in ancient buildings.',
+              options: ['A. brick', 'B. wood', 'C. stone', 'D. glass'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. stone\nDấu hiệu nhận biết: "hard piece of rock" (một mảnh đá cứng).\nKiến thức: Từ vựng về vật liệu (Day 57).\nBẫy cần tránh: Brick là viên gạch do con người tạo ra.\nDịch nghĩa: Một viên đá nhỏ, cứng, màu xám hoặc nâu.'
+            },
+            {
+              id: 3,
+              type: 'mcq',
+              text: 'A long, narrow space between rows of seats on a train, bus, or plane.',
+              options: ['A. aisle', 'B. seat', 'C. platform', 'D. carriage'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. aisle\nDấu hiệu nhận biết: "narrow space between rows of seats".\nKiến thức: Từ vựng về vị trí trên phương tiện giao thông (Day 58).\nBẫy cần tránh: Platform (sân ga), carriage (toa tàu).\nDịch nghĩa: Lối đi giữa các dãy ghế trên tàu, xe buýt hoặc máy bay.'
+            },
+            {
+              id: 4,
+              type: 'mcq',
+              text: 'A grey and white bird that you often see flying and walking around city parks and squares.',
+              options: ['A. penguin', 'B. pigeon', 'C. duck', 'D. parrot'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. pigeon\nDấu hiệu nhận biết: "grey and white bird", "city parks and squares".\nKiến thức: Từ vựng về các loài chim (Day 63).\nBẫy cần tránh: Penguin là chim cánh cụt, không có khả năng bay.\nDịch nghĩa: Chim bồ câu.'
+            },
+            {
+              id: 5,
+              type: 'mcq',
+              text: 'An adjective used to describe something that is very old and from a long time ago.',
+              options: ['A. modern', 'B. young', 'C. ancient', 'D. recent'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. ancient\nDấu hiệu nhận biết: "very old", "from a long time ago".\nKiến thức: Tính từ chỉ thời gian (Day 57).\nBẫy cần tránh: Modern (hiện đại), recent (gần đây).\nDịch nghĩa: Cổ xưa, có từ rất lâu đời.'
+            }
+          ]
+        },
+        {
+          id: 'part2',
+          title: 'Part 2: Odd One Out – Choose the word that is different',
+          questions: [
+            {
+              id: 6,
+              type: 'mcq',
+              text: 'Choose the word that is different:',
+              options: ['A. conductor', 'B. diary', 'C. engineer', 'D. golfer'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. diary\nGiải thích: Diary là danh từ chỉ đồ vật; conductor, engineer và golfer đều là danh từ chỉ người.\nDịch nghĩa: Người soát vé / Nhật ký / Kỹ sư / Người chơi golf.'
+            },
+            {
+              id: 7,
+              type: 'mcq',
+              text: 'Choose the word that is different:',
+              options: ['A. tooth', 'B. trousers', 'C. scissors', 'D. glasses'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. tooth\nGiải thích: Tooth là danh từ số ít. Trousers, scissors và glasses đều có hình thức số nhiều.\nDịch nghĩa: Răng / Quần dài / Cái kéo / Kính mắt.'
+            },
+            {
+              id: 8,
+              type: 'mcq',
+              text: 'Choose the word that is different:',
+              options: ['A. saved', 'B. repaired', 'C. forget', 'D. invented'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. forget\nGiải thích: Forget là động từ nguyên thể; saved, repaired và invented đều là động từ ở dạng quá khứ hoặc quá khứ phân từ có hình thức V-ed.\nDịch nghĩa: Đã lưu / Đã sửa chữa / Quên / Đã phát minh.'
+            },
+            {
+              id: 9,
+              type: 'mcq',
+              text: 'Choose the word that is different:',
+              options: ['A. milk', 'B. water', 'C. rice', 'D. tomato'],
+              answer: 'D',
+              explanation: 'Đáp án đúng: D. tomato\nGiải thích: Tomato là danh từ đếm được; milk, water và rice là danh từ không đếm được.\nDịch nghĩa: Sữa / Nước / Gạo / Cà chua.'
+            },
+            {
+              id: 10,
+              type: 'mcq',
+              text: 'Choose the word that is different:',
+              options: ['A. celebrate', 'B. railway', 'C. station', 'D. tunnel'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. celebrate\nGiải thích: Celebrate là động từ; railway, station và tunnel đều là danh từ.\nDịch nghĩa: Ăn mừng / Đường sắt / Nhà ga / Đường hầm.'
+            }
+          ]
+        },
+        {
+          id: 'part3',
+          title: 'Part 3: Grammar – Choose the correct answer',
+          questions: [
+            {
+              id: 11,
+              type: 'mcq',
+              text: 'Yesterday, I _____ Holly’s phone number on my new phone.',
+              options: ['A. save', 'B. saved', 'C. have saved', 'D. will save'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. saved\nDấu hiệu nhận biết: "Yesterday".\nKiến thức: Thì Quá khứ đơn, động từ save → saved (Unit 20).\nBẫy cần tránh: Have saved không phù hợp với trạng từ chỉ thời gian quá khứ đã kết thúc "yesterday".\nDịch nghĩa: Hôm qua, tôi đã lưu số điện thoại của Holly vào điện thoại mới.'
+            },
+            {
+              id: 12,
+              type: 'mcq',
+              text: 'My dad _____ my broken phone to the computer shop last week, and they repaired it.',
+              options: ['A. takes', 'B. took', 'C. has taken', 'D. will take'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. took\nDấu hiệu nhận biết: "last week".\nKiến thức: Quá khứ đơn, take → took (Unit 20).\nDịch nghĩa: Tuần trước, bố tôi đã mang chiếc điện thoại bị hỏng đến cửa hàng máy tính và họ đã sửa nó.'
+            },
+            {
+              id: 13,
+              type: 'mcq',
+              text: 'Charlie found some useful _____ online for his school project.',
+              options: ['A. informations', 'B. advices', 'C. knowledges', 'D. information'],
+              answer: 'D',
+              explanation: 'Đáp án đúng: D. information\nDấu hiệu nhận biết: "some useful" đứng trước chỗ trống.\nKiến thức: Information là danh từ không đếm được, không thêm -s để tạo số nhiều.\nBẫy cần tránh: Informations, advices và knowledges.\nDịch nghĩa: Charlie tìm thấy một số thông tin hữu ích trên mạng cho dự án ở trường.'
+            },
+            {
+              id: 14,
+              type: 'mcq',
+              text: 'Look at the field! There are ten white _____ eating green grass.',
+              options: ['A. sheep', 'B. sheeps', 'C. a sheep', 'D. sheepes'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. sheep\nDấu hiệu nhận biết: "ten" yêu cầu danh từ số nhiều.\nKiến thức: Sheep là danh từ có hình thức số ít và số nhiều giống nhau.\nBẫy cần tránh: Sheeps, sheepes.\nDịch nghĩa: Hãy nhìn cánh đồng kìa! Có mười con cừu trắng đang ăn cỏ xanh.'
+            },
+            {
+              id: 15,
+              type: 'mcq',
+              text: 'My mother bought three _____ and a big loaf of bread at the market.',
+              options: ['A. tomato', 'B. tomatos', 'C. tomato’s', 'D. tomatoes'],
+              answer: 'D',
+              explanation: 'Đáp án đúng: D. tomatoes\nDấu hiệu nhận biết: "three" yêu cầu danh từ số nhiều.\nKiến thức: Danh từ kết thúc bằng phụ âm + o trong trường hợp này thêm -es để tạo số nhiều: tomato → tomatoes.\nBẫy cần tránh: Tomatos, tomato’s.\nDịch nghĩa: Mẹ tôi đã mua ba quả cà chua và một ổ bánh mì lớn ở chợ.'
+            },
+            {
+              id: 16,
+              type: 'mcq',
+              text: 'My uncle is _____ engineer. He helps design safe tunnels and bridges.',
+              options: ['A. a', 'B. an', 'C. the', 'D. Ø'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. an\nDấu hiệu nhận biết: Engineer là danh từ chỉ nghề nghiệp, bắt đầu bằng âm nguyên âm.\nKiến thức: Sử dụng an trước danh từ đếm được số ít bắt đầu bằng âm nguyên âm.\nBẫy cần tránh: A engineer.\nDịch nghĩa: Chú tôi là một kỹ sư. Chú giúp thiết kế những đường hầm và cây cầu an toàn.'
+            },
+            {
+              id: 17,
+              type: 'mcq',
+              text: 'My friends really enjoy _____ their bicycles in the park on sunny days.',
+              options: ['A. ride', 'B. to ride', 'C. riding', 'D. rode'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. riding\nDấu hiệu nhận biết: Động từ "enjoy".\nKiến thức: Enjoy + V-ing.\nBẫy cần tránh: Enjoy không đi trực tiếp với to V.\nDịch nghĩa: Bạn bè tôi thực sự thích đạp xe trong công viên vào những ngày nắng đẹp.'
+            },
+            {
+              id: 18,
+              type: 'mcq',
+              text: 'This black leather bag is too small for my books. I need to buy _____ bag.',
+              options: ['A. other', 'B. another', 'C. others', 'D. the others'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. another\nDấu hiệu nhận biết: "bag" là danh từ đếm được số ít.\nKiến thức: Another + danh từ đếm được số ít, mang nghĩa một cái khác hoặc thêm một cái nữa.\nBẫy cần tránh: Other thường cần danh từ số nhiều hoặc một từ hạn định phù hợp phía trước.\nDịch nghĩa: Chiếc túi da màu đen này quá nhỏ so với sách của tôi. Tôi cần mua một chiếc túi khác.'
+            },
+            {
+              id: 19,
+              type: 'mcq',
+              text: 'Our class _____ a charity event to raise money for the village next Sunday.',
+              options: ['A. organized', 'B. has organized', 'C. organizing', 'D. will organize'],
+              answer: 'D',
+              explanation: 'Đáp án đúng: D. will organize\nDấu hiệu nhận biết: "next Sunday".\nKiến thức: Thì Tương lai đơn: S + will + V nguyên thể.\nTừ vựng: Charity event (sự kiện từ thiện), raise money (quyên góp tiền).\nDịch nghĩa: Lớp chúng tôi sẽ tổ chức một sự kiện từ thiện để quyên tiền cho ngôi làng vào Chủ nhật tới.'
+            },
+            {
+              id: 20,
+              type: 'mcq',
+              text: 'Have you ever _____ to an ancient temple in Egypt?',
+              options: ['A. be', 'B. been', 'C. was', 'D. went'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. been\nDấu hiệu nhận biết: "Have you ever".\nKiến thức: Thì Hiện tại hoàn thành: Have/Has + V3. Cấu trúc Have you ever been to ...? dùng để hỏi về trải nghiệm đã từng đến một địa điểm.\nBẫy cần tránh: Was, went.\nDịch nghĩa: Bạn đã bao giờ đến một ngôi đền cổ ở Ai Cập chưa?'
+            }
+          ]
+        },
+        {
+          id: 'part4',
+          title: 'Part 4: Reorder the words to make sentences',
+          desc: 'Sắp xếp các từ/cụm từ dưới đây thành câu hoàn chỉnh.',
+          questions: [
+            {
+              id: 21,
+              type: 'text',
+              prompt: 'made / fire / so / a / they / could / cook / they / .',
+              answers: ['They made a fire so they could cook.'],
+              explanation: 'Đáp án đúng: They made a fire so they could cook.\nKiến thức: Quá khứ đơn kết hợp với so để diễn tả kết quả hoặc mục đích trong ngữ cảnh này.\nDịch nghĩa: Họ nhóm lửa để có thể nấu ăn.'
+            },
+            {
+              id: 22,
+              type: 'text',
+              prompt: 'his pocket / in / the phone / Charlie / found / .',
+              answers: ['Charlie found the phone in his pocket.', 'In his pocket, Charlie found the phone.'],
+              explanation: 'Đáp án đúng: Charlie found the phone in his pocket. (Hoặc: In his pocket, Charlie found the phone.)\nKiến thức: Trật tự câu khẳng định và thì Quá khứ đơn.\nDịch nghĩa: Charlie tìm thấy chiếc điện thoại trong túi mình.'
+            },
+            {
+              id: 23,
+              type: 'text',
+              prompt: 'decided / wood / have / this / picnic / a / to / in / they / .',
+              answers: ['They decided to have a picnic in this wood.', 'In this wood, they decided to have a picnic.'],
+              explanation: 'Đáp án đúng: They decided to have a picnic in this wood. (Hoặc: In this wood, they decided to have a picnic.)\nKiến thức: Decide + to V; have a picnic (đi dã ngoại).\nDịch nghĩa: Họ quyết định tổ chức một chuyến dã ngoại trong khu rừng này.'
+            },
+            {
+              id: 24,
+              type: 'text',
+              prompt: 'red / has / dress / a / Lan / .',
+              answers: ['Lan has a red dress.'],
+              explanation: 'Đáp án đúng: Lan has a red dress.\nKiến thức: Tính từ đứng trước danh từ trong cụm danh từ (a red dress).\nDịch nghĩa: Lan có một chiếc váy màu đỏ.'
+            },
+            {
+              id: 25,
+              type: 'text',
+              prompt: 'is / my / blue / new bike / .',
+              answers: ['My new bike is blue.'],
+              explanation: 'Đáp án đúng: My new bike is blue.\nKiến thức: Trật tự cụm danh từ (my new bike) và cấu trúc S + be + adjective.\nDịch nghĩa: Chiếc xe đạp mới của tôi có màu xanh dương.'
+            },
+            {
+              id: 26,
+              type: 'text',
+              prompt: 'did / put / you / where / backpack / your / ?',
+              answers: ['Where did you put your backpack?'],
+              explanation: 'Đáp án đúng: Where did you put your backpack?\nKiến thức: Câu hỏi Wh- ở thì Quá khứ đơn: Wh-word + did + S + V nguyên thể?\nDịch nghĩa: Bạn đã để ba lô ở đâu?'
+            },
+            {
+              id: 27,
+              type: 'text',
+              prompt: 'bought / green / my / apples / three / mother / .',
+              answers: ['My mother bought three green apples.'],
+              explanation: 'Đáp án đúng: My mother bought three green apples.\nKiến thức: Thì Quá khứ đơn; trật tự tính từ và danh từ; danh từ số nhiều.\nDịch nghĩa: Mẹ tôi đã mua ba quả táo xanh.'
+            },
+            {
+              id: 28,
+              type: 'text',
+              prompt: 'ever / you / written / a / have / diary / ?',
+              answers: ['Have you ever written a diary?'],
+              explanation: 'Đáp án đúng: Have you ever written a diary?\nKiến thức: Câu hỏi Hiện tại hoàn thành: Have + S + ever + V3?\nDịch nghĩa: Bạn đã bao giờ viết nhật ký chưa?'
+            },
+            {
+              id: 29,
+              type: 'text',
+              prompt: 'gave / station / me / lift / to / a / the / he / .',
+              answers: ['He gave me a lift to the station.'],
+              explanation: 'Đáp án đúng: He gave me a lift to the station.\nKiến thức: Quá khứ đơn, give → gave; cấu trúc give someone a lift (cho ai đi nhờ xe).\nDịch nghĩa: Anh ấy đã cho tôi đi nhờ xe đến nhà ga.'
+            },
+            {
+              id: 30,
+              type: 'text',
+              prompt: 'in / school / front / of / are / there / trees / two / the / .',
+              answers: ['There are two trees in front of the school.', 'In front of the school, there are two trees.'],
+              explanation: 'Đáp án đúng: There are two trees in front of the school. (Hoặc: In front of the school, there are two trees.)\nKiến thức: Cấu trúc There are + danh từ số nhiều; in front of (phía trước).\nDịch nghĩa: Có hai cái cây ở phía trước trường học.'
+            }
+          ]
+        },
+        {
+          id: 'part5',
+          title: 'Part 5: Read and choose the correct answer',
+          desc: 'Read the passage and choose the correct answer.',
+          passage: 'Last weekend, Emma and her older brother went to the train station early in the morning. They took an express train to visit their aunt who lives near a famous ancient temple. On the train, Emma sat next to the window in a very clean carriage. A friendly conductor walked down the aisle and checked their tickets. The journey was very safe and comfortable. When they arrived at the station, their aunt gave them a lift to her house in her new blue car.',
+          questions: [
+            {
+              id: 31,
+              type: 'mcq',
+              text: 'Where did Emma and her brother go first last weekend?',
+              options: ['A. To a tennis court', 'B. To the train station', 'C. To a museum', 'D. To a golf course'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. To the train station.\nDấu hiệu nhận biết: "went to the train station early in the morning".\nKiến thức: Đọc hiểu thông tin về địa điểm.\nDịch nghĩa: Cuối tuần trước, Emma và anh trai đã đến đâu đầu tiên? Đến nhà ga.'
+            },
+            {
+              id: 32,
+              type: 'mcq',
+              text: 'What kind of train did they take?',
+              options: ['A. An express train', 'B. An old train', 'C. A slow train', 'D. A night train'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. An express train.\nDấu hiệu nhận biết: "They took an express train".\nKiến thức: Đọc hiểu thông tin chi tiết; từ vựng phương tiện giao thông (Day 59).\nDịch nghĩa: Họ đã đi loại tàu nào? Tàu tốc hành.'
+            },
+            {
+              id: 33,
+              type: 'mcq',
+              text: 'Who walked down the aisle to check their tickets?',
+              options: ['A. An engineer', 'B. Their aunt', 'C. A conductor', 'D. A young lady'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. A conductor.\nDấu hiệu nhận biết: "A friendly conductor walked down the aisle and checked their tickets".\nKiến thức: Đọc hiểu thông tin chi tiết; từ vựng nghề nghiệp.\nDịch nghĩa: Ai đã đi dọc lối đi để kiểm tra vé? Người soát vé.'
+            },
+            {
+              id: 34,
+              type: 'mcq',
+              text: 'How was the train journey?',
+              options: ['A. Long and boring', 'B. Short and noisy', 'C. Dark and cold', 'D. Safe and comfortable'],
+              answer: 'D',
+              explanation: 'Đáp án đúng: D. Safe and comfortable.\nDấu hiệu nhận biết: "The journey was very safe and comfortable".\nKiến thức: Đọc hiểu tính từ miêu tả chuyến đi.\nDịch nghĩa: Chuyến đi bằng tàu như thế nào? An toàn và thoải mái.'
+            },
+            {
+              id: 35,
+              type: 'mcq',
+              text: 'How did they get from the station to their aunt’s house?',
+              options: ['A. They walked along the railway.', 'B. They rode new bikes.', 'C. Their aunt gave them a lift in her car.', 'D. They took a bus.'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. Their aunt gave them a lift in her car.\nDấu hiệu nhận biết: "their aunt gave them a lift to her house in her new blue car".\nKiến thức: Đọc hiểu chi tiết; cấu trúc give someone a lift (cho ai đi nhờ xe).\nDịch nghĩa: Họ đã đến nhà dì bằng cách nào? Dì chở họ bằng ô tô.'
+            }
+          ]
+        },
+        {
+          id: 'part6',
+          title: 'Part 6: Read and write True or False',
+          desc: 'Read the passage and write True (T) or False (F).',
+          passage: 'Yesterday, Jack had a bad day with his phone. While he was riding his bike to the park, his phone fell out of his pocket! The screen broke, so he couldn’t read any messages. When he got back home, he wanted to send an email to his best friend, Tom. However, there was a problem with the family computer, so Jack couldn’t go online. He felt very worried! Luckily, his dad took the phone to a repair shop this morning. They repaired it quickly, and Jack didn’t lose any photos.',
+          questions: [
+            {
+              id: 36,
+              type: 'mcq',
+              text: 'Jack’s phone fell out of his pocket while he was walking to school.',
+              options: ['True', 'False'],
+              answer: 'False',
+              explanation: 'Đáp án đúng: False.\nDấu hiệu nhận biết: "While he was riding his bike to the park".\nGiải thích: Jack đang đạp xe đến công viên, không phải đi bộ đến trường.\nDịch nghĩa: Điện thoại của Jack rơi khỏi túi khi cậu ấy đang đi bộ đến trường.'
+            },
+            {
+              id: 37,
+              type: 'mcq',
+              text: 'The screen broke, so Jack couldn’t read his messages.',
+              options: ['True', 'False'],
+              answer: 'True',
+              explanation: 'Đáp án đúng: True.\nDấu hiệu nhận biết: "The screen broke, so he couldn’t read any messages".\nGiải thích: Thông tin trong câu hỏi trùng khớp với bài đọc.\nDịch nghĩa: Màn hình bị vỡ nên Jack không thể đọc tin nhắn.'
+            },
+            {
+              id: 38,
+              type: 'mcq',
+              text: 'Jack could go online on the family computer to send an email.',
+              options: ['True', 'False'],
+              answer: 'False',
+              explanation: 'Đáp án đúng: False.\nDấu hiệu nhận biết: "there was a problem with the family computer, so Jack couldn’t go online".\nGiải thích: Máy tính gia đình gặp sự cố nên Jack không thể truy cập Internet.\nDịch nghĩa: Jack có thể truy cập Internet trên máy tính gia đình để gửi email.'
+            },
+            {
+              id: 39,
+              type: 'mcq',
+              text: 'Jack’s mum took his broken phone to the shop this morning.',
+              options: ['True', 'False'],
+              answer: 'False',
+              explanation: 'Đáp án đúng: False.\nDấu hiệu nhận biết: "his dad took the phone to a repair shop this morning".\nGiải thích: Bố Jack, không phải mẹ Jack, đã mang điện thoại đi sửa.\nDịch nghĩa: Mẹ Jack đã mang chiếc điện thoại bị hỏng đến cửa hàng sửa chữa sáng nay.'
+            },
+            {
+              id: 40,
+              type: 'mcq',
+              text: 'The shop repaired the phone and Jack kept all his photos.',
+              options: ['True', 'False'],
+              answer: 'True',
+              explanation: 'Đáp án đúng: True.\nDấu hiệu nhận biết: "They repaired it quickly, and Jack didn’t lose any photos".\nGiải thích: Điện thoại đã được sửa nhanh chóng và Jack không bị mất ảnh nào.\nDịch nghĩa: Cửa hàng đã sửa điện thoại và Jack giữ được tất cả ảnh của mình.'
+            }
+          ]
+        },
+        {
+          id: 'part7',
+          title: 'Part 7: Read and choose the correct answer',
+          desc: 'Read the passage and choose the correct answer.',
+          passage: 'Our planet Earth is a very special place. In class today, our teacher told us some interesting facts about numbers and nature. For example, the Moon is about 384,000 kilometres from Earth. We also learned that Earth takes one year, or twelve months, to go around the Sun. During the warm spring months, green leaves grow again on many trees. My favourite time of the year is summer because I can play outside on sunny days.',
+          questions: [
+            {
+              id: 41,
+              type: 'mcq',
+              text: 'What did the teacher tell the class today?',
+              options: ['A. Stories about ancient temples', 'B. How to invent a new machine', 'C. Rules for playing golf', 'D. Interesting facts about numbers and nature'],
+              answer: 'D',
+              explanation: 'Đáp án đúng: D. Interesting facts about numbers and nature.\nDấu hiệu nhận biết: "our teacher told us some interesting facts about numbers and nature".\nKiến thức: Đọc hiểu ý chính và thông tin tổng quát.\nDịch nghĩa: Hôm nay giáo viên đã kể cho cả lớp nghe điều gì? Những thông tin thú vị về các con số và thiên nhiên.'
+            },
+            {
+              id: 42,
+              type: 'mcq',
+              text: 'How far is the Moon from Earth?',
+              options: ['A. About 38,400 kilometres', 'B. About 384,000 kilometres', 'C. About 348,000 kilometres', 'D. About 3,840,000 kilometres'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. About 384,000 kilometres.\nDấu hiệu nhận biết: "the Moon is about 384,000 kilometres from Earth".\nKiến thức: Đọc hiểu số liệu cụ thể.\nDịch nghĩa: Mặt Trăng cách Trái Đất bao xa? Khoảng 384.000 ki-lô-mét.'
+            },
+            {
+              id: 43,
+              type: 'mcq',
+              text: 'How does the writer describe planet Earth?',
+              options: ['A. A very cold place', 'B. A very small place', 'C. A very special place', 'D. A very noisy place'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. A very special place.\nDấu hiệu nhận biết: Câu đầu tiên của đoạn văn: "Our planet Earth is a very special place".\nKiến thức: Đọc hiểu thông tin miêu tả.\nDịch nghĩa: Người viết miêu tả Trái Đất như thế nào? Một nơi rất đặc biệt.'
+            },
+            {
+              id: 44,
+              type: 'mcq',
+              text: 'When do green leaves grow again on many trees?',
+              options: ['A. During the warm spring months', 'B. In the winter', 'C. At midnight', 'D. Yesterday morning'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. During the warm spring months.\nDấu hiệu nhận biết: "During the warm spring months, green leaves grow again on many trees".\nKiến thức: Đọc hiểu thông tin thời gian.\nDịch nghĩa: Khi nào lá xanh mọc trở lại trên nhiều cây? Trong những tháng mùa xuân ấm áp.'
+            },
+            {
+              id: 45,
+              type: 'mcq',
+              text: 'Why is summer the writer’s favourite time of the year?',
+              options: ['A. Because there are no lessons.', 'B. Because the writer can play outside on sunny days.', 'C. Because the writer visits Egypt.', 'D. Because it is cold and snowy.'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. Because the writer can play outside on sunny days.\nDấu hiệu nhận biết: "My favourite time of the year is summer because I can play outside on sunny days".\nKiến thức: Đọc hiểu nguyên nhân.\nDịch nghĩa: Tại sao mùa hè là thời điểm yêu thích nhất trong năm của người viết? Vì người viết có thể chơi ngoài trời vào những ngày nắng.'
+            }
+          ]
+        },
+        {
+          id: 'part8',
+          title: 'Part 8: Read and choose the correct word for each gap',
+          desc: 'Read the passage and choose the correct word for each gap.',
+          passage: 'Last Saturday, my family went to the city centre to watch a special tennis match. We bought our tickets and walked through the main (46) _____. There were many people sitting around the (47) _____, so it was very exciting. One famous (48) _____ from England, who has won many golf competitions, came to watch the match too! After the match, we took a photo and I (49) _____ it on my favourite website. It was a (50) _____ day for my whole family!',
+          questions: [
+            {
+              id: 46,
+              type: 'mcq',
+              text: 'Gap (46):',
+              options: ['A. entrance', 'B. aisle', 'C. tunnel', 'D. corner'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. entrance\nDấu hiệu nhận biết: "walked through the main entrance".\nKiến thức: Từ vựng về địa điểm và lối ra vào (Day 63).\nBẫy cần tránh: Aisle là lối đi giữa các hàng ghế; tunnel là đường hầm.\nDịch nghĩa: Chúng tôi đi qua lối vào chính.'
+            },
+            {
+              id: 47,
+              type: 'mcq',
+              text: 'Gap (47):',
+              options: ['A. station', 'B. tennis court', 'C. playground', 'D. swimming pool'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. tennis court\nDấu hiệu nhận biết: "watch a special tennis match", "people sitting around".\nKiến thức: Từ vựng về địa điểm thể thao (Day 62).\nDịch nghĩa: Có nhiều người ngồi xung quanh sân quần vợt nên không khí rất náo nhiệt.'
+            },
+            {
+              id: 48,
+              type: 'mcq',
+              text: 'Gap (48):',
+              options: ['A. golfer', 'B. conductor', 'C. engineer', 'D. astronaut'],
+              answer: 'A',
+              explanation: 'Đáp án đúng: A. golfer\nDấu hiệu nhận biết: "from England", "has won many golf competitions".\nKiến thức: Từ vựng chỉ nghề nghiệp và người tham gia thể thao (Day 61).\nBẫy cần tránh: Conductor (người soát vé), engineer (kỹ sư), astronaut (phi hành gia).\nDịch nghĩa: Một tay golf nổi tiếng đến từ Anh, người đã giành chiến thắng trong nhiều cuộc thi golf, cũng đến xem trận đấu.'
+            },
+            {
+              id: 49,
+              type: 'mcq',
+              text: 'Gap (49):',
+              options: ['A. post', 'B. posted', 'C. will post', 'D. posting'],
+              answer: 'B',
+              explanation: 'Đáp án đúng: B. posted\nDấu hiệu nhận biết: "Last Saturday", "took a photo".\nKiến thức: Thì Quá khứ đơn; post → posted.\nDịch nghĩa: Sau trận đấu, chúng tôi chụp một bức ảnh và tôi đã đăng nó lên trang web yêu thích của mình.'
+            },
+            {
+              id: 50,
+              type: 'mcq',
+              text: 'Gap (50):',
+              options: ['A. boring', 'B. tired', 'C. fantastic', 'D. worried'],
+              answer: 'C',
+              explanation: 'Đáp án đúng: C. fantastic\nDấu hiệu nhận biết: Ngữ cảnh tích cực: "special tennis match", "very exciting", "my whole family".\nKiến thức: Tính từ miêu tả cảm xúc và trải nghiệm.\nBẫy cần tránh: Boring (nhàm chán), tired (mệt mỏi), worried (lo lắng).\nDịch nghĩa: Đó là một ngày tuyệt vời đối với cả gia đình tôi.'
+            }
+          ]
+        }
+      ];
+
+      let state = {
+        name: '',
+        cls: '',
+        answers: {},
+        timeLeft: TOTAL_SECONDS,
+        submitted: false
+      };
+
+      let timerInterval = null;
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state = Object.assign(state, parsed);
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .trim()
+          .replace(/\s+/g, ' ')
+          .replace(/[.,!?;:]+$/g, '')
+          .trim();
+      }
+
+      function renderQuiz() {
+        const form = document.getElementById('quizForm');
+        form.innerHTML = '';
+
+        PARTS.forEach(part => {
+          const card = document.createElement('section');
+          card.className = 'part-card';
+
+          const title = document.createElement('h2');
+          title.className = 'part-title';
+          title.textContent = part.title;
+          card.appendChild(title);
+
+          if (part.desc) {
+            const desc = document.createElement('p');
+            desc.className = 'part-desc';
+            desc.textContent = part.desc;
+            card.appendChild(desc);
+          }
+
+          if (part.passage) {
+            const box = document.createElement('div');
+            box.className = 'reading-box';
+            box.textContent = part.passage;
+            card.appendChild(box);
+          }
+
+          part.questions.forEach(q => {
+            const qBlock = document.createElement('div');
+            qBlock.className = 'question-block';
+            qBlock.id = 'qblock-' + q.id;
+
+            const qText = document.createElement('div');
+            qText.className = 'q-text';
+            qText.innerHTML = `<span class="q-number">Question ${q.id}.</span> ${q.type === 'text' ? '' : q.text}`;
+            qBlock.appendChild(qText);
+
+            if (q.type === 'mcq') {
+              const optsWrap = document.createElement('div');
+              optsWrap.className = 'options-list';
+
+              q.options.forEach(opt => {
+                const value = opt.includes('.') ? opt.split('.')[0].trim() : opt.trim();
+                const label = document.createElement('label');
+                label.className = 'option-label';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'q' + q.id;
+                radio.value = value;
+                if (state.answers[q.id] === value) {
+                  radio.checked = true;
+                }
+                radio.addEventListener('change', () => {
+                  if (state.submitted) return;
+                  state.answers[q.id] = value;
+                  saveState();
+                });
+
+                const span = document.createElement('span');
+                span.textContent = opt;
+
+                label.appendChild(radio);
+                label.appendChild(span);
+                optsWrap.appendChild(label);
+              });
+
+              qBlock.appendChild(optsWrap);
+            } else if (q.type === 'text') {
+              const prompt = document.createElement('div');
+              prompt.className = 'reorder-words';
+              prompt.textContent = q.prompt;
+              qBlock.appendChild(prompt);
+
+              const input = document.createElement('input');
+              input.type = 'text';
+              input.className = 'text-answer';
+              input.id = 'qinput-' + q.id;
+              input.placeholder = 'Nhập câu trả lời hoàn chỉnh của bạn...';
+              input.autocomplete = 'off';
+              input.value = state.answers[q.id] || '';
+              input.addEventListener('input', (e) => {
+                if (state.submitted) return;
+                state.answers[q.id] = e.target.value;
+                saveState();
+              });
+              input.addEventListener('paste', (e) => {
+                e.preventDefault();
+              });
+              qBlock.appendChild(input);
+            }
+
+            const exp = document.createElement('div');
+            exp.className = 'explanation-box';
+            exp.id = 'exp-' + q.id;
+            qBlock.appendChild(exp);
+
+            card.appendChild(qBlock);
+          });
+
+          form.appendChild(card);
+        });
+      }
+
+      function updateTimerDisplay() {
+        const mins = Math.floor(Math.max(0, state.timeLeft) / 60);
+        const secs = Math.max(0, state.timeLeft) % 60;
+        const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('timerDisplay').textContent = display;
+
+        const badge = document.getElementById('timerBadge');
+        if (state.timeLeft <= 300 && !state.submitted) {
+          badge.classList.add('warning');
+        } else {
+          badge.classList.remove('warning');
+        }
+      }
+
+      function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        updateTimerDisplay();
+        if (state.submitted) return;
+
+        timerInterval = setInterval(() => {
+          if (state.submitted) {
+            clearInterval(timerInterval);
+            return;
+          }
+          state.timeLeft--;
+          saveState();
+          updateTimerDisplay();
+
+          if (state.timeLeft <= 0) {
+            clearInterval(timerInterval);
+            state.timeLeft = 0;
+            saveState();
+            alert('Hết giờ làm bài! Hệ thống sẽ tự động nộp bài của bạn.');
+            submitQuiz(true);
+          }
+        }, 1000);
+      }
+
+      function gradeAndShowResults() {
+        let correctCount = 0;
+        let totalQuestions = 0;
+
+        PARTS.forEach(part => {
+          part.questions.forEach(q => {
+            totalQuestions++;
+            const userRaw = state.answers[q.id] || '';
+            let isCorrect = false;
+
+            if (q.type === 'mcq') {
+              isCorrect = userRaw === q.answer;
+            } else {
+              const normUser = normalizeText(userRaw);
+              isCorrect = normUser.length > 0 && q.answers.some(ans => normalizeText(ans) === normUser);
+            }
+
+            if (isCorrect) correctCount++;
+
+            const block = document.getElementById('qblock-' + q.id);
+            const exp = document.getElementById('exp-' + q.id);
+            block.classList.remove('correct', 'wrong');
+            block.classList.add(isCorrect ? 'correct' : 'wrong');
+
+            const userShown = userRaw.trim() ? userRaw.trim() : '(Chưa trả lời)';
+            const badgeHtml = isCorrect
+              ? '<span class="status-badge status-correct">✓ Đúng</span>'
+              : `<span class="status-badge status-wrong">✗ Sai &bull; Bạn chọn/nhập: ${escapeHtml(userShown)}</span>`;
+
+            exp.innerHTML = `${badgeHtml}<div style="white-space: pre-line; margin-top:4px;">${escapeHtml(q.explanation)}</div>`;
+            exp.style.display = 'block';
+          });
+        });
+
+        // Lock all inputs
+        document.querySelectorAll('input').forEach(el => {
+          el.disabled = true;
+        });
+
+        document.getElementById('submitBtn').style.display = 'none';
+        document.getElementById('errorBanner').style.display = 'none';
+
+        const score10 = ((correctCount / totalQuestions) * 10).toFixed(1);
+        document.getElementById('resName').textContent = state.name.trim() || 'Chưa nhập tên';
+        document.getElementById('resCorrect').textContent = `${correctCount}/${totalQuestions}`;
+        document.getElementById('resScore').textContent = score10;
+        document.getElementById('scoreBoard').style.display = 'block';
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function submitQuiz(autoSubmit) {
+        const nameInput = document.getElementById('studentName');
+        const errBanner = document.getElementById('errorBanner');
+        state.name = nameInput.value;
+
+        if (!autoSubmit && !state.name.trim()) {
+          errBanner.textContent = 'Vui lòng nhập đầy đủ họ và tên ở ô Full Name (*) trước khi nộp bài!';
+          errBanner.style.display = 'block';
+          nameInput.focus();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        state.submitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+        saveState();
+        updateTimerDisplay();
+        gradeAndShowResults();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Anti-cheat protections
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('copy', e => e.preventDefault());
+      document.addEventListener('cut', e => e.preventDefault());
+      document.addEventListener('paste', e => e.preventDefault());
+
+      // Init
+      loadState();
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('studentClass');
+
+      nameInput.value = state.name || '';
+      classInput.value = state.cls || '';
+
+      nameInput.addEventListener('input', e => {
+        if (state.submitted) return;
+        state.name = e.target.value;
+        document.getElementById('errorBanner').style.display = 'none';
+        saveState();
+      });
+
+      classInput.addEventListener('input', e => {
+        if (state.submitted) return;
+        state.cls = e.target.value;
+        saveState();
+      });
+
+      renderQuiz();
+
+      document.getElementById('submitBtn').addEventListener('click', () => submitQuiz(false));
+
+      if (state.submitted) {
+        updateTimerDisplay();
+        gradeAndShowResults();
+      } else {
+        startTimer();
+      }
+    })();
+  </script>
+</body>
+</html>
